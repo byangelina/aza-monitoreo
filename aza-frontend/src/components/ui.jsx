@@ -12,7 +12,7 @@ export function LoadingState() {return <div className="loading-state" role="stat
 export function ErrorState({message,onRetry}) {return <div className="error-state" role="alert"><AlertCircle size={22}/><p>{message}</p>{onRetry&&<Button variant="secondary" onClick={onRetry}>Reintentar</Button>}</div>;}
 export function Modal({open,onClose,title,children,wide=false}) {
   const ref=useRef(null);const titleId=useId();
-  useEffect(()=>{const dialog=ref.current;if(open&&!dialog.open)dialog.showModal();if(!open&&dialog.open)dialog.close();},[open]);
+  const opener=useRef(null);useEffect(()=>()=>{const previous=opener.current;if(previous&&previous.isConnected&&typeof previous.focus==='function')previous.focus();},[]);useEffect(()=>{const dialog=ref.current;if(open&&!dialog.open){opener.current=document.activeElement;dialog.showModal();}if(!open){if(dialog.open)dialog.close();const previous=opener.current;opener.current=null;if(previous&&previous.isConnected&&typeof previous.focus==='function')previous.focus();}},[open]);
   useEffect(()=>{if(!open)return;const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous;};},[open]);
   return <dialog ref={ref} className={`modal ${wide?'modal-wide':''}`} aria-labelledby={titleId} onCancel={onClose} onClick={e=>{if(e.target===ref.current)onClose();}}><div className="modal-heading"><h2 id={titleId}>{title}</h2><button className="icon-button" aria-label="Cerrar ventana" onClick={onClose}><X size={20}/></button></div>{open&&children}</dialog>;
 }

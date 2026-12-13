@@ -58,3 +58,11 @@ services:
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
+      # Content-Security-Policy (ISO/IEC 27001:2022, controles 8.26 y 8.9). connect-src debe coincidir con la URL
+      # pública del backend (VITE_API_BASE_URL); si esa URL cambia, hay que actualizarla aquí.
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://aza-backend-pffz.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

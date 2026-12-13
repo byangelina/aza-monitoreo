@@ -17,3 +17,4 @@
 /* Native backdrop control: retain the overlay geometry without button chrome. */
 button.sidebar-backdrop{border:0;padding:0;border-radius:0}
 button.sidebar-backdrop[hidden]{display:none}
+.main-content:focus{outline:none}
